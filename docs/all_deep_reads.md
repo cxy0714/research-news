@@ -9453,6 +9453,8 @@
 
 ### Daily
 
+- [Feedback or Recording? A Discrete Threshold and the Cost of Distinguishability](deep_reads/2026-12-08-hexagon_2612.00721.md)  
+  6/10 [daily]
 - [Certifying a Sufficient Gaussian Dependence Regime for Learned Weighted FDR Control](deep_reads/2026-11-27-2611.33892.md)  
   6/10 [daily]
 - [Nonparametric Change-Point Detection for Modern Data: Representations and Statistical Guarantees](deep_reads/2026-11-26-2611.32158.md)  
@@ -12549,6 +12551,8 @@
 
 - [Computing the treewidth of planar graphs in time $2^{O(\sqrt n\log\log n)}$](deep_reads/2026-12-08-hexagon_2612.00702.md)  
   7/10 [daily]
+- [Sharp spectral-spread bounds for changes in Ritz values](deep_reads/2026-12-08-hexagon_2612.00737.md)  
+  2/10 [daily]
 - [Counting contingency tables, Kostka numbers, and Littlewood--Richardson coefficients with unary inputs is #P-complete](deep_reads/2026-11-27-hexagon_2611.01117.md)  
   2/10 [daily]
 - [An explicit determinantal formula for limits of iterative proportional fitting with a binary variable](deep_reads/2026-11-23-hexagon_2611.00705.md)  
@@ -18299,6 +18303,54 @@
 
 ### Daily
 
+- [Extended states and localized tails in the three-dimensional Gaussian Anderson model](deep_reads/2026-12-08-hexagon_2612.00538.md)  
+  7/10 [daily]
+- [The 511 critical points of the $3\times3\times3$ no-three-way interaction model](deep_reads/2026-12-08-hexagon_2612.00590.md)  
+  7/10 [daily]
+- [The Infinite Horizon Is Worst for the Two-Choice i.i.d. Prophet Inequality](deep_reads/2026-12-08-hexagon_2612.00548.md)  
+  7/10 [daily]
+- [Certified lower bounds above 0.8 for the Chvátal–Sankoff constant via a symmetric dynamic-programming automaton](deep_reads/2026-12-08-hexagon_2612.00653.md)  
+  6/10 [daily]
+- [A 2-Adic Push-Up Linear-Programming Dual and an Improved Upper Bound for Erdos's Least-Common-Multiple Problem](deep_reads/2026-12-08-hexagon_2612.00761.md)  
+  3/10 [daily]
+- [Levine’s two-hat success probability is at most .3508](deep_reads/2026-12-08-hexagon_2612.00497.md)  
+  2/10 [daily]
+- [On Hilbert's tenth problem with 4 or 5 unknowns](deep_reads/2026-12-08-hexagon_2612.00568.md)  
+  2/10 [daily]
+- [Subexponential-Time Algorithms for Edge Coloring and Total Coloring](deep_reads/2026-12-08-hexagon_2612.00667.md)  
+  2/10 [daily]
+- [A proof and a counterexample in the representation theory of algebras](deep_reads/2026-12-08-hexagon_2612.00521.md)  
+  1/10 [daily]
+- [Counterexamples to Happel's summand conjecture](deep_reads/2026-12-08-hexagon_2612.00528.md)  
+  1/10 [daily]
+- [Counterexamples to six assertions in algebra and representation theory](deep_reads/2026-12-08-hexagon_2612.00551.md)  
+  1/10 [daily]
+- [Bounded Step Walks on Quadratic Number Fields](deep_reads/2026-12-08-hexagon_2612.00582.md)  
+  1/10 [daily]
+- [Which Goods Must Be Abundant to Guarantee Fair Division?](deep_reads/2026-12-08-hexagon_2612.00534.md)  
+  1/10 [daily]
+- [Largest hyperplane sections of a regular simplex at a prescribed distance from its centroid](deep_reads/2026-12-08-hexagon_2612.00620.md)  
+  1/10 [daily]
+- [Minimal Criteria for $3$-Universality](deep_reads/2026-12-08-hexagon_2612.00625.md)  
+  1/10 [daily]
+- [Domination polynomials: finite counterexamples and eventual tree unimodality](deep_reads/2026-12-08-hexagon_2612.00651.md)  
+  1/10 [daily]
+- [Counterexamples to Shibata's lower semicontinuity conjecture](deep_reads/2026-12-08-hexagon_2612.00663.md)  
+  1/10 [daily]
+- [Rational limits of log canonical thresholds under principalization](deep_reads/2026-12-08-hexagon_2612.00684.md)  
+  1/10 [daily]
+- [Making piecewise linear maps simplicial via stellar subdivision](deep_reads/2026-12-08-hexagon_2612.00685.md)  
+  1/10 [daily]
+- [New Cluster Phenomena and Cluster Structures (I): Quiver Representations, Quantum Exchanges, and Operator Algebras, Nodal Bundles, Azumaya Algebras, and Finite Generation](deep_reads/2026-12-08-hexagon_2612.00632.md)  
+  1/10 [daily]
+- [On a conjecture of Qi on the completely monotonic degree of a function involving the tri- and tetragamma functions](deep_reads/2026-12-08-hexagon_2612.00728.md)  
+  1/10 [daily]
+- [Uniform boundedness of rational torsion for abelian varieties over global function fields](deep_reads/2026-12-08-hexagon_2612.00754.md)  
+  1/10 [daily]
+- [Counterexamples to pole order $E_2$-degeneration and top computability for hyperplane arrangements](deep_reads/2026-12-08-hexagon_2612.00757.md)  
+  1/10 [daily]
+- [All Kronecker coefficients are stable plethysm coefficients](deep_reads/2026-12-08-hexagon_2612.00767.md)  
+  1/10 [daily]
 - [Fairness-Regularized Principal Component Analysis](deep_reads/2026-11-27-2611.33840.md)  
   6/10 [daily]
 - [Estimation for High-Dimensional Hawkes Processes with Inhibition via CIR Approximation](deep_reads/2026-11-27-2611.33484.md)  
