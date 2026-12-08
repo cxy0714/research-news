@@ -17,6 +17,11 @@
 
 [→ 查看完整报告](daily/2026-12-08.md)
 
+### 精读论文（1 篇）
+
+- [Computing the treewidth of planar graphs in time $2^{O(\sqrt n\log\log n)}$](deep_reads/2026-12-08-hexagon_2612.00702.md)  
+  `统计计算 / 算法` · 相关性 7/10
+
 ## 收藏
 
 - [→ 打开收藏](favorites.md) · 登录后在各页点 ☆ 收藏即可自动汇总

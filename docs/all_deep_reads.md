@@ -12547,6 +12547,8 @@
 
 ### Daily
 
+- [Computing the treewidth of planar graphs in time $2^{O(\sqrt n\log\log n)}$](deep_reads/2026-12-08-hexagon_2612.00702.md)  
+  7/10 [daily]
 - [Counting contingency tables, Kostka numbers, and Littlewood--Richardson coefficients with unary inputs is #P-complete](deep_reads/2026-11-27-hexagon_2611.01117.md)  
   2/10 [daily]
 - [An explicit determinantal formula for limits of iterative proportional fitting with a binary variable](deep_reads/2026-11-23-hexagon_2611.00705.md)  
