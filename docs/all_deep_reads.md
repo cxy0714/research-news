@@ -18319,6 +18319,12 @@
   2/10 [daily]
 - [Subexponential-Time Algorithms for Edge Coloring and Total Coloring](deep_reads/2026-12-08-hexagon_2612.00667.md)  
   2/10 [daily]
+- [The Liouville Function on a Sum: Communication Complexity, Discrepancy, and Dirichlet L-Functions](deep_reads/2026-12-08-hexagon_2612.00503.md)  
+  1/10 [daily]
+- [Counterexamples to four conjectures in the representation theory of algebras](deep_reads/2026-12-08-hexagon_2612.00517.md)  
+  1/10 [daily]
+- [Counterexamples to two conjectures in the representation theory of algebras](deep_reads/2026-12-08-hexagon_2612.00519.md)  
+  1/10 [daily]
 - [A proof and a counterexample in the representation theory of algebras](deep_reads/2026-12-08-hexagon_2612.00521.md)  
   1/10 [daily]
 - [Counterexamples to Happel's summand conjecture](deep_reads/2026-12-08-hexagon_2612.00528.md)  
@@ -18351,6 +18357,12 @@
   1/10 [daily]
 - [All Kronecker coefficients are stable plethysm coefficients](deep_reads/2026-12-08-hexagon_2612.00767.md)  
   1/10 [daily]
+- [Lowest Terms of Kac Polynomials and the BPS Lie Algebra of a Quiver](deep_reads/2026-12-08-hexagon_2612.00540.md)  
+  0/10 [daily]
+- [Minimum Ramsey numbers for graphs with a prescribed number of edges and Erdős Problem 1182](deep_reads/2026-12-08-hexagon_2612.00610.md)  
+  0/10 [daily]
+- [Conditional existence of Kulikov models](deep_reads/2026-12-08-hexagon_2612.00677.md)  
+  0/10 [daily]
 - [Fairness-Regularized Principal Component Analysis](deep_reads/2026-11-27-2611.33840.md)  
   6/10 [daily]
 - [Estimation for High-Dimensional Hawkes Processes with Inhibition via CIR Approximation](deep_reads/2026-11-27-2611.33484.md)  

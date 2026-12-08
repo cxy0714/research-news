@@ -17,7 +17,7 @@
 
 [→ 查看完整报告](daily/2026-12-08.md)
 
-### 精读论文（27 篇）
+### 精读论文（33 篇）
 
 - [Extended states and localized tails in the three-dimensional Gaussian Anderson model](deep_reads/2026-12-08-hexagon_2612.00538.md)  
   `其他` · 相关性 7/10
@@ -41,6 +41,12 @@
   `其他` · 相关性 2/10
 - [Sharp spectral-spread bounds for changes in Ritz values](deep_reads/2026-12-08-hexagon_2612.00737.md)  
   `统计计算 / 算法` · 相关性 2/10
+- [The Liouville Function on a Sum: Communication Complexity, Discrepancy, and Dirichlet L-Functions](deep_reads/2026-12-08-hexagon_2612.00503.md)  
+  `其他` · 相关性 1/10
+- [Counterexamples to four conjectures in the representation theory of algebras](deep_reads/2026-12-08-hexagon_2612.00517.md)  
+  `其他` · 相关性 1/10
+- [Counterexamples to two conjectures in the representation theory of algebras](deep_reads/2026-12-08-hexagon_2612.00519.md)  
+  `其他` · 相关性 1/10
 - [A proof and a counterexample in the representation theory of algebras](deep_reads/2026-12-08-hexagon_2612.00521.md)  
   `其他` · 相关性 1/10
 - [Counterexamples to Happel's summand conjecture](deep_reads/2026-12-08-hexagon_2612.00528.md)  
@@ -73,6 +79,12 @@
   `其他` · 相关性 1/10
 - [All Kronecker coefficients are stable plethysm coefficients](deep_reads/2026-12-08-hexagon_2612.00767.md)  
   `其他` · 相关性 1/10
+- [Lowest Terms of Kac Polynomials and the BPS Lie Algebra of a Quiver](deep_reads/2026-12-08-hexagon_2612.00540.md)  
+  `其他` · 相关性 0/10
+- [Minimum Ramsey numbers for graphs with a prescribed number of edges and Erdős Problem 1182](deep_reads/2026-12-08-hexagon_2612.00610.md)  
+  `其他` · 相关性 0/10
+- [Conditional existence of Kulikov models](deep_reads/2026-12-08-hexagon_2612.00677.md)  
+  `其他` · 相关性 0/10
 
 ## 收藏
 
