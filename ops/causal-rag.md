@@ -15,7 +15,7 @@ node --test tests/causal-qa.test.cjs
 
 ## 实时问答的公开试用
 
-公开目录与实时服务分开运行。<code>docs/data/causal-endpoint.json</code> 的 origin 默认为空，网页只查公开目录。网站不会连接访客电脑的本机服务。实时服务需要一台能正常访问交大 API 的后端主机，且运营者须同意承担公开用量。先确认令牌有效期、允许用途和额度，参阅[交大 API 说明](https://apps.hpc.sjtu.edu.cn/posts/claw-guide-sjtu-api)。
+公开目录与实时服务分开运行。<code>docs/data/causal-endpoint.json</code> 的 origin 指向本次试用的临时网址，清空时网页只查公开目录。网站不会连接访客电脑的本机服务。实时服务需要一台能正常访问交大 API 的后端主机，且运营者须同意承担公开用量。先确认令牌有效期、允许用途和额度，参阅[交大 API 说明](https://apps.hpc.sjtu.edu.cn/posts/claw-guide-sjtu-api)。
 
 独立的 <code>serve-public</code> 入口只监听本机 8766，只有状态和提问两个接口。试用设计通过 Cloudflare 提供 HTTPS 并读取其传递的访客地址。网页只接受经核验的 <code>*.trycloudflare.com</code> HTTPS 地址，服务断开后退回目录检索。[临时隧道](https://developers.cloudflare.com/tunnel/get-started/quick-tunnels/) 仅适合测试，地址可能变更。正式运行需要稳定的域名和持续在线的后端。停用时关闭隧道和公开服务，将 origin 清空后重新发布。禁止向公网转发带原件浏览功能的 8765 端口。
 
@@ -24,6 +24,21 @@ node --test tests/causal-qa.test.cjs
 全站共享每日 200 次实时提问额度，北京时间零点重置。该上限由本站设置。<code>RAG_PUBLIC_DAILY</code> 可以调低限额，最高为 200。实时服务上线后，网页会显示后端报告的上限和今日剩余次数。检索目录和查看常见问答不占额度。每分钟全站最多提问 2 次，同一来源每 10 分钟最多 3 次，同时只生成一份答案。每个获准处理的问题计 1 次，模型请求失败也计入额度。一次提问可能触发多次模型请求。
 
 CORS 和来源检查无法代替全局限额。额度库保存时间和加盐后的地址摘要。公开服务不记录问题正文，不返回本地文件路径或 PDF 下载接口。问题和回答经 Cloudflare 转发，问题、上一轮问题及检索片段按需发送给交大模型。请勿提交敏感信息。
+
+### 检查、恢复和关闭试用
+
+在保存 PDF 的电脑上进入仓库，运行 <code>.\scripts\causal-trial.ps1</code>。它向本机和临时公网地址查询状态与剩余额度，不消耗提问次数，也不会调用模型。要确认交大令牌可用，请在公开页面提一个新的研究问题。
+
+若电脑重启或终端退出，在两个 PowerShell 窗口依次运行下列命令。待第一个窗口显示服务已启动，再运行第二条。两个窗口均须保持运行。
+
+~~~powershell
+.\scripts\causal-trial.ps1 -Action Api
+.\scripts\causal-trial.ps1 -Action Tunnel
+~~~
+
+第二条命令只尝试恢复本机缓存中的 Cloudflare 临时通道。签名客户端和临时凭据位于已忽略的 <code>.cache/causal-rag/</code> 中，切勿上传。Cloudflare 不保证临时网址可恢复。若网址已失效，需要重新分配并验证新地址，更新 origin 后再发布网站。校内模型令牌失效时应暂停试用，更新本机配置后重启 API。
+
+停止时，先在通道窗口按 Ctrl+C，再在 API 窗口按 Ctrl+C。需要长期关闭时，将 origin 设为空字符串后重新发布网站，公开目录和常见问答仍可使用。
 
 ## 本机完整问答
 
