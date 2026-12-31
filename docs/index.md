@@ -17,10 +17,34 @@
 
 [→ 查看完整报告](daily/2026-12-31.md)
 
-### 精读论文（1 篇）
+### 精读论文（13 篇）
 
+- [Predicting the size of a study from a small pilot study](deep_reads/2026-12-31-hexagon_2612.12669.md)  
+  `数理统计 / 假设检验` · 相关性 8/10
+- [Does one more observation help optimally tuned Lasso?](deep_reads/2026-12-31-hexagon_2612.12726.md)  
+  `高维统计 / 随机矩阵` · 相关性 8/10
 - [Detection and Recovery in Spiked Wigner Matrices with Inhomogeneous Noise](deep_reads/2026-12-31-hexagon_2612.12769.md)  
   `高维统计 / 随机矩阵` · 相关性 8/10
+- [Exact Multidimensional Single-Step Contraction of Large-Step Gradient Descent under the Polyak–Łojasiewicz Condition: Moreau–Involute Reduction, Exact Phase Boundaries, Convex Subclass, Optimal Stepsizes, and Universal Speed Limits](deep_reads/2026-12-31-hexagon_2612.12639.md)  
+  `其他` · 相关性 7/10
+- [How much evidence does it take to stop SGD? Exact accounting for anytime-valid stopping rules](deep_reads/2026-12-31-hexagon_2612.12695.md)  
+  `数理统计 / 假设检验` · 相关性 7/10
+- [One clock instead of many: pooling memoryless waiting times](deep_reads/2026-12-31-hexagon_2612.12802.md)  
+  `数理统计 / 假设检验` · 相关性 7/10
+- [What a single risk bound reveals about sequential sampling and estimation](deep_reads/2026-12-31-hexagon_2612.12816.md)  
+  `数理统计 / 假设检验` · 相关性 7/10
+- [Critical multipliers for the central limit theorem under logarithmic $\rho$-mixing](deep_reads/2026-12-31-hexagon_2612.12961.md)  
+  `数理统计 / 假设检验` · 相关性 7/10
+- [Marking the last new block](deep_reads/2026-12-31-hexagon_2612.12852.md)  
+  `其他` · 相关性 6/10
+- [Brown measure and spectral convergence for polynomials in independent random permutations](deep_reads/2026-12-31-hexagon_2612.12872.md)  
+  `高维统计 / 随机矩阵` · 相关性 6/10
+- [Sharp one-sided interval probabilities for log-concave densities](deep_reads/2026-12-31-hexagon_2612.12913.md)  
+  `数理统计 / 假设检验` · 相关性 6/10
+- [Rates in Peng's central limit theorem under variance uncertainty](deep_reads/2026-12-31-hexagon_2612.12933.md)  
+  `其他` · 相关性 6/10
+- [The Ingleton Region under Independent Repetition](deep_reads/2026-12-31-hexagon_2612.12955.md)  
+  `其他` · 相关性 6/10
 
 ## 收藏
 

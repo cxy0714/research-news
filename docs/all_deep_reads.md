@@ -4877,8 +4877,12 @@
 
 ### Daily
 
+- [Does one more observation help optimally tuned Lasso?](deep_reads/2026-12-31-hexagon_2612.12726.md)  
+  8/10 [daily]
 - [Detection and Recovery in Spiked Wigner Matrices with Inhomogeneous Noise](deep_reads/2026-12-31-hexagon_2612.12769.md)  
   8/10 [daily]
+- [Brown measure and spectral convergence for polynomials in independent random permutations](deep_reads/2026-12-31-hexagon_2612.12872.md)  
+  6/10 [daily]
 - [CLT for Linear Spectral Statistics of sample covariances of superimposition of Separable Covariance Components](deep_reads/2026-11-27-2611.34323.md)  
   8/10 [daily]
 - [Unconditional irreducibility of characteristic polynomials of symmetric Rademacher matrices](deep_reads/2026-11-26-hexagon_2611.00927.md)  
@@ -9455,6 +9459,18 @@
 
 ### Daily
 
+- [Predicting the size of a study from a small pilot study](deep_reads/2026-12-31-hexagon_2612.12669.md)  
+  8/10 [daily]
+- [How much evidence does it take to stop SGD? Exact accounting for anytime-valid stopping rules](deep_reads/2026-12-31-hexagon_2612.12695.md)  
+  7/10 [daily]
+- [One clock instead of many: pooling memoryless waiting times](deep_reads/2026-12-31-hexagon_2612.12802.md)  
+  7/10 [daily]
+- [What a single risk bound reveals about sequential sampling and estimation](deep_reads/2026-12-31-hexagon_2612.12816.md)  
+  7/10 [daily]
+- [Critical multipliers for the central limit theorem under logarithmic $\rho$-mixing](deep_reads/2026-12-31-hexagon_2612.12961.md)  
+  7/10 [daily]
+- [Sharp one-sided interval probabilities for log-concave densities](deep_reads/2026-12-31-hexagon_2612.12913.md)  
+  6/10 [daily]
 - [Feedback or Recording? A Discrete Threshold and the Cost of Distinguishability](deep_reads/2026-12-08-hexagon_2612.00721.md)  
   6/10 [daily]
 - [Certifying a Sufficient Gaussian Dependence Regime for Learned Weighted FDR Control](deep_reads/2026-11-27-2611.33892.md)  
@@ -18305,6 +18321,14 @@
 
 ### Daily
 
+- [Exact Multidimensional Single-Step Contraction of Large-Step Gradient Descent under the Polyak–Łojasiewicz Condition: Moreau–Involute Reduction, Exact Phase Boundaries, Convex Subclass, Optimal Stepsizes, and Universal Speed Limits](deep_reads/2026-12-31-hexagon_2612.12639.md)  
+  7/10 [daily]
+- [Marking the last new block](deep_reads/2026-12-31-hexagon_2612.12852.md)  
+  6/10 [daily]
+- [Rates in Peng's central limit theorem under variance uncertainty](deep_reads/2026-12-31-hexagon_2612.12933.md)  
+  6/10 [daily]
+- [The Ingleton Region under Independent Repetition](deep_reads/2026-12-31-hexagon_2612.12955.md)  
+  6/10 [daily]
 - [Extended states and localized tails in the three-dimensional Gaussian Anderson model](deep_reads/2026-12-08-hexagon_2612.00538.md)  
   7/10 [daily]
 - [The 511 critical points of the $3\times3\times3$ no-three-way interaction model](deep_reads/2026-12-08-hexagon_2612.00590.md)  
