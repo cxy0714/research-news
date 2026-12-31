@@ -17,7 +17,7 @@
 
 [→ 查看完整报告](daily/2026-12-31.md)
 
-### 精读论文（30 篇）
+### 精读论文（33 篇）
 
 - [Predicting the size of a study from a small pilot study](deep_reads/2026-12-31-hexagon_2612.12669.md)  
   `数理统计 / 假设检验` · 相关性 8/10
@@ -75,6 +75,12 @@
   `其他` · 相关性 1/10
 - [The optimal homogeneous Wielandt injectivity exponent $D^2-D+1$ and its extremizers](deep_reads/2026-12-31-hexagon_2612.12736.md)  
   `统计计算 / 算法` · 相关性 1/10
+- [On Zhu's Algebra and the Rationality of Vertex Operator Algebras](deep_reads/2026-12-31-hexagon_2612.12815.md)  
+  `其他` · 相关性 0/10
+- [Disproof of the Conjecture That Finite Exchange Implies Full Exchange](deep_reads/2026-12-31-hexagon_2612.12839.md)  
+  `其他` · 相关性 0/10
+- [Propagation of vacua and its generalizations as a Galois-type correspondence](deep_reads/2026-12-31-hexagon_2612.12845.md)  
+  `其他` · 相关性 0/10
 - [Triality, adjoint lifting, and Ramanujan bounds for $\mathrm{GL}_3$](deep_reads/2026-12-31-hexagon_2612.12932.md)  
   `其他` · 相关性 0/10
 - [The Harary–Kainen–Schwenk conjecture on the crossing number of toroidal grids](deep_reads/2026-12-31-hexagon_2612.12231.md)  

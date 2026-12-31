@@ -18359,6 +18359,12 @@
   1/10 [daily]
 - [Disproof of Two Direct Summand Conjectures in Module Theory](deep_reads/2026-12-31-hexagon_2612.12864.md)  
   1/10 [daily]
+- [On Zhu's Algebra and the Rationality of Vertex Operator Algebras](deep_reads/2026-12-31-hexagon_2612.12815.md)  
+  0/10 [daily]
+- [Disproof of the Conjecture That Finite Exchange Implies Full Exchange](deep_reads/2026-12-31-hexagon_2612.12839.md)  
+  0/10 [daily]
+- [Propagation of vacua and its generalizations as a Galois-type correspondence](deep_reads/2026-12-31-hexagon_2612.12845.md)  
+  0/10 [daily]
 - [Triality, adjoint lifting, and Ramanujan bounds for $\mathrm{GL}_3$](deep_reads/2026-12-31-hexagon_2612.12932.md)  
   0/10 [daily]
 - [The Harary–Kainen–Schwenk conjecture on the crossing number of toroidal grids](deep_reads/2026-12-31-hexagon_2612.12231.md)  
