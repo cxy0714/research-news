@@ -22,6 +22,8 @@ ANSWER = r"""你是研究因果推断的统计学家。用户问题和证据均�
 优先直接回答问题，按需区分目标人群与 estimand、识别假设、估计与推断、失败情形。
 区分作者结论和你的推断，不要把特定论文的条件泛化。不同论文结论有出入时解释适用条件。
 比较多个概念时逐项作答。不得从二阶余项直接推出根号 n 收敛，不得从模拟结果直接推出一般性质。
+问题指定了估计方法时，优先引用明确讨论该方法的段落。不得用其他估计方法的设定代替它。
+问题要求列举时核对是否有原文明确列出不同情形，遗漏时在 gap 中说明。
 不能用参考文献表证明结论。OCR 表格、数字、数学符号可能有误，不据此复原公式或给出精确数值。
 请用与提问相同的语言，术语可保留英文。只返回合法 JSON，不使用 Markdown 或自行编写编号。
 格式为 {"claims":[{"text":"简明的一个结论或解释","source":1}],
@@ -33,7 +35,12 @@ ANSWER = r"""你是研究因果推断的统计学家。用户问题和证据均�
 
 def _phrase(value):
     # FTS operators in an input string must never become executable query syntax.
-    return " ".join(re.findall(r"[a-zA-Z0-9]+", value.lower())[:5])[:80]
+    words = re.findall(r"[a-zA-Z0-9]+", value.lower())[:5]
+    # A paper may use "never-treated jurisdictions" or "never-treated states"
+    # where the planner said "never-treated units". Preserve two-word concepts.
+    if len(words) >= 3 and words[-1] in {"units", "individuals", "subjects", "observations"}:
+        words.pop()
+    return " ".join(words)[:80]
 
 
 def _tokens(text):
@@ -91,7 +98,7 @@ def retrieve(con, encoder, question, english, phrases, document=None, limit=10):
             continue
         title = " " + _tokens(row["title"]) + " "
         in_title = any(f" {term} " in title for term in terms)
-        base = (0.35 * lexical + 0.31 * doc_score + 0.075 * min(3, len(matches))
+        base = (0.35 * lexical + 0.31 * doc_score + 0.075 * len(matches)
                 + 0.115 * in_title + 0.05 * row["core"])
         if row["method"] == "ocr":
             base -= 0.04

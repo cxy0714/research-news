@@ -96,6 +96,13 @@ def test_limits_persist_and_do_not_log_questions(gateway, tmp_path, monkeypatch)
     assert ask().status_code == 200
 
 
+def test_short_quote_preserves_lists_and_redacts_email():
+    tail = "treated versus never treated, not-yet-treated, and already treated."
+    assert public.short_quote("Introduction " * 16 + "comparisons: " + tail) == "…" + tail
+    assert public.short_quote("Researcher hello@example.org") == ""
+    assert len(public.short_quote("文" * 400)) == 171
+
+
 def test_model_errors_redacted(gateway):
     client, bot = gateway
 

@@ -113,6 +113,23 @@ def test_bilingual_retrieval_and_document_scope(library):
     con.close()
 
 
+def test_method_and_comparison_terms_are_retrieved_across_unit_names(library):
+    np = pytest.importorskip("numpy")
+    _, db, paper = library
+    con = index.connect(db)
+    body = ("Under staggered adoption, two-way fixed effects can compare the treated "
+            "with never-treated, not-yet-treated, and already-treated jurisdictions.")
+    con.execute("INSERT INTO chunks(sha,page,method,body) VALUES(?,1,'text',?)",
+                (index.digest(paper), body))
+    encoder = SimpleNamespace(encode=lambda texts: np.ones((len(texts), 2), dtype="f"))
+    rows = agent.retrieve(con, encoder, "哪些对照组", "Who are the controls?",
+                          ["never-treated units", "not-yet-treated units"])
+    assert rows[0]["body"] == body
+    assert agent._phrase("experimental units") == "experimental units"
+    assert agent._phrase("treatment effect heterogeneity") == "treatment effect heterogeneity"
+    con.close()
+
+
 def test_agent_refusal_and_exact_evidence_only(library, monkeypatch):
     _, db, _ = library
     con = index.connect(db)

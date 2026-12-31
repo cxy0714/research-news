@@ -64,6 +64,19 @@ def preprints(con):
     return versions
 
 
+def short_quote(quote):
+    """Preserve a short enumerated conclusion after a long introduction."""
+    if "@" in quote:
+        return ""
+    if len(quote) <= 170:
+        return quote
+    lead, separator, tail = quote.rpartition(": ")
+    if separator and len(lead) > 75 and 60 <= len(tail) <= 170:
+        return "…" + tail
+    end = quote.rfind(" ", 105, 170)
+    return quote[:end if end > 0 else 170] + "…"
+
+
 def public_result(result, versions=None):
     # Reveal only the bibliographic references and short supporting excerpts.
     # Never relay arbitrary fields, local paths, original files or model errors.
@@ -75,15 +88,10 @@ def public_result(result, versions=None):
         url = publication((versions or {}).get(source["id"], source["file"]), source["page"])
         if not url and not re.fullmatch(r"ocis-[\w.-]+\.pdf", source["file"]):
             continue
-        excerpt = source["quote"] if "@" not in source["quote"] else ""
-        # Trim along word boundaries when available, but also bound CJK text.
-        end = min(170, len(excerpt))
-        if end < len(excerpt):
-            end = max(0, excerpt.rfind(" ", 105, end)) or end
         sources.append({
             "id": source["id"], "title": safe_title(source["title"]),
             "url": url, "page": source["page"], "method": source["method"],
-            "quote": excerpt[:end] + ("…" if end < len(excerpt) else ""),
+            "quote": short_quote(source["quote"]),
         })
         claims.append({"text": claim["text"][:500], "citation": len(sources)})
     gap = result["gap"]
@@ -186,7 +194,7 @@ def create_public_app(agent, *, db=DATABASE, quota_path=CACHE / "public-quota.db
 def serve_public(agent):
     import uvicorn
 
-    daily = int(os.getenv("RAG_PUBLIC_DAILY", "100"))
+    daily = min(100, int(os.getenv("RAG_PUBLIC_DAILY", "100")))
     uvicorn.run(create_public_app(agent, daily=daily), host="127.0.0.1",
                 port=PUBLIC_PORT, proxy_headers=False, access_log=False,
                 limit_concurrency=24, timeout_keep_alive=5)
