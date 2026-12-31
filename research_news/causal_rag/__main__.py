@@ -16,6 +16,7 @@ def main():
     index.add_argument("--skip-ocr", action="store_true", help="Leave sparse pages queued")
     sub.add_parser("status")
     sub.add_parser("serve")
+    sub.add_parser("serve-public", help="Only the limited Q&A API, for the public tunnel")
     sub.add_parser("ask").add_argument("question")
     args = parser.parse_args()
     prepare_runtime()
@@ -38,8 +39,12 @@ def main():
         return
 
     # Interactive calls should fail promptly rather than doing long batch retries.
-    os.environ.setdefault("SJTU_TIMEOUT", "90")
-    os.environ.setdefault("SJTU_MAX_ATTEMPTS", "1")
+    if args.command == "serve-public":
+        os.environ["SJTU_TIMEOUT"] = "45"
+        os.environ["SJTU_MAX_ATTEMPTS"] = "1"
+    else:
+        os.environ.setdefault("SJTU_TIMEOUT", "90")
+        os.environ.setdefault("SJTU_MAX_ATTEMPTS", "1")
     from research_news.llm.sjtu_client import SJTUClient
     from .agent import Agent
     from .vectors import Encoder
@@ -47,6 +52,10 @@ def main():
     agent = Agent(SJTUClient(), Encoder())
     if args.command == "ask":
         print(json.dumps(agent.ask(args.question), ensure_ascii=False, indent=2))
+    elif args.command == "serve-public":
+        from .public import serve_public
+
+        serve_public(agent)
     else:
         import uvicorn
         from .server import PORT, create_app

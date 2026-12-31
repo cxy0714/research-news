@@ -16,7 +16,6 @@ from .index import connect, digest, stats
 
 PORT = 8765
 ORIGINS = (
-    "https://cxy0714.github.io",
     f"http://127.0.0.1:{PORT}", f"http://localhost:{PORT}",
     "http://127.0.0.1:8000", "http://localhost:8000",
 )

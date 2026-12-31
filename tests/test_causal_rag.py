@@ -159,12 +159,13 @@ def test_api_origin_host_stale_pdf_and_errors(library, tmp_path):
     assert client.post(base + "ask", json={"question": "x", "document": "../a.pdf"}).status_code == 422
     res = client.post(base + "ask", json={"question": "x"})
     assert res.status_code == 502 and "SECRET" not in res.text
+    assert client.get(base + "status", headers={"Origin": "https://cxy0714.github.io"}).status_code == 403
     preflight = client.options(base + "ask", headers={
-        "Origin": "https://cxy0714.github.io", "Access-Control-Request-Method": "POST",
+        "Origin": "http://127.0.0.1:8000", "Access-Control-Request-Method": "POST",
         "Access-Control-Request-Private-Network": "true",
     })
     assert preflight.headers["access-control-allow-private-network"] == "true"
-    assert preflight.headers["access-control-allow-origin"] == "https://cxy0714.github.io"
+    assert preflight.headers["access-control-allow-origin"] == "http://127.0.0.1:8000"
     url = base + "pdf/" + index.digest(paper)
     assert client.get(url).content == paper.read_bytes()
     paper.write_bytes(b"%PDF-new")
