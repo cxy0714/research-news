@@ -4877,6 +4877,8 @@
 
 ### Daily
 
+- [Detection and Recovery in Spiked Wigner Matrices with Inhomogeneous Noise](deep_reads/2026-12-31-hexagon_2612.12769.md)  
+  8/10 [daily]
 - [CLT for Linear Spectral Statistics of sample covariances of superimposition of Separable Covariance Components](deep_reads/2026-11-27-2611.34323.md)  
   8/10 [daily]
 - [Unconditional irreducibility of characteristic polynomials of symmetric Rademacher matrices](deep_reads/2026-11-26-hexagon_2611.00927.md)  

@@ -17,6 +17,11 @@
 
 [→ 查看完整报告](daily/2026-12-31.md)
 
+### 精读论文（1 篇）
+
+- [Detection and Recovery in Spiked Wigner Matrices with Inhomogeneous Noise](deep_reads/2026-12-31-hexagon_2612.12769.md)  
+  `高维统计 / 随机矩阵` · 相关性 8/10
+
 ## 收藏
 
 - [→ 打开收藏](favorites.md) · 登录后在各页点 ☆ 收藏即可自动汇总
