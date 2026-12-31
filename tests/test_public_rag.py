@@ -29,6 +29,7 @@ def test_public_api_has_no_files(gateway):
     client, _ = gateway
     status = client.get("/api/causal/status")
     assert status.json()["mode"] == "public"
+    assert status.json()["quota"] == {"daily_limit": 200, "remaining": 200}
     assert status.headers["access-control-allow-origin"] == public.WEB_ORIGIN
     for url in ["/", "/.env", "/docs", "/openapi.json", "/api/causal/pdf/" + "a" * 64,
                 "/data/highlights/test.pdf", "/.cache/causal-rag/library.sqlite3"]:
@@ -63,6 +64,7 @@ def test_only_public_fields_are_sent(gateway):
     }
     r = client.post(ASK, json={"question": "What is DML?"})
     assert r.status_code == 200
+    assert r.json()["quota"] == {"daily_limit": 200, "remaining": 199}
     assert "private" not in r.text and "file" not in r.json()["sources"][0]
     s = r.json()["sources"][0]
     assert len(s["quote"]) <= 171
@@ -94,6 +96,28 @@ def test_limits_persist_and_do_not_log_questions(gateway, tmp_path, monkeypatch)
     assert exc.value.status_code == 429
     clock[0] += 86400
     assert ask().status_code == 200
+
+
+def test_shared_daily_cap_and_beijing_midnight(gateway, tmp_path, monkeypatch):
+    client, bot = gateway
+    midnight = 20000 * 86400 - 8 * 3600
+    clock = [midnight - 200 * 240 - 1]
+    monkeypatch.setattr(public, "time", SimpleNamespace(time=lambda: clock[0]))
+    bot.ask = lambda *_: {"claims": [], "sources": [], "gap": "ok"}
+    for i in range(200):
+        # Space the simulated visitors out so the daily limit is the only one hit.
+        response = client.post(ASK, json={"question": "DML?"}, headers={
+            "CF-Connecting-IP": f"192.0.2.{i + 1}"})
+        assert response.json()["quota"]["remaining"] == 199 - i
+        clock[0] += 240
+    assert clock[0] == midnight - 1
+    quota = public.Quota(tmp_path / "quota.db", daily=999)
+    assert quota.status() == {"daily_limit": 200, "remaining": 0}
+    assert client.post(ASK, json={"question": "DML?"}).status_code == 429
+    assert client.get("/api/causal/status").json()["quota"]["remaining"] == 0
+    clock[0] += 1
+    assert quota.status()["remaining"] == 200
+    assert client.post(ASK, json={"question": "DML?"}).json()["quota"]["remaining"] == 199
 
 
 def test_short_quote_preserves_lists_and_redacts_email():

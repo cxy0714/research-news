@@ -22,7 +22,7 @@ class Element {
   scrollIntoView() {}
 }
 
-async function visit(origin, hostname = "cxy0714.github.io") {
+async function visit(origin, hostname = "cxy0714.github.io", limited = true) {
   const root = new Element(), calls = [];
   const field = name => root.querySelector("#cq-" + name);
   const document = {
@@ -36,10 +36,15 @@ async function visit(origin, hostname = "cxy0714.github.io") {
     let data, status = 200;
     if (url === site + "data/causal-library.json") data = catalog;
     else if (url === site + "data/causal-endpoint.json") data = {origin};
-    else if (url.endsWith("/status")) data = {mode: "public", documents: 3, pages: 10, model: "test"};
+    else if (url.endsWith("/status")) data = {mode: "public", documents: 3, pages: 10, model: "test",
+      quota: {daily_limit: 200, remaining: 123}};
     else if (url.endsWith("/ask")) {
-      data = {detail: "请稍后再试"};
-      status = 429;
+      if (limited) {
+        data = {detail: "请稍后再试"};
+        status = 429;
+      } else {
+        data = {...catalog.examples[0].result, quota: {daily_limit: 200, remaining: 122}};
+      }
     } else throw Error("Unexpected request");
     return {ok: status === 200, status, json: async () => data};
   };
@@ -55,6 +60,11 @@ async function visit(origin, hostname = "cxy0714.github.io") {
 test("anonymous visitors can search PDF page hits and view answers with no backend", async () => {
   const {root, field, calls, submit} = await visit("");
   assert.equal(root.dataset.ready, "catalog");
+  assert.match(field("availability").textContent, /尚未开放/);
+  assert.equal(field("remaining").textContent, "");
+  const page = fs.readFileSync("docs/causal-qa.md", "utf8");
+  assert.match(page, /校内部署的 <strong>DeepSeek V4 Flash/);
+  assert.match(page, /id="cq-limit">200</);
   assert.equal(field("submit").disabled, false);
   assert.equal(field("examples").children.length, catalog.examples.length + 1);
   await submit("交叉拟合");
@@ -87,12 +97,26 @@ test("live service falls back to papers on rate limits", async () => {
   const {root, field, calls, submit} = await visit(gateway);
   assert.equal(root.dataset.ready, "yes");
   await submit("交叉拟合适用于哪些研究？");
-  assert.equal(calls.at(-1).url, gateway + "/api/causal/ask");
-  assert.equal(calls.at(-1).options.credentials, "omit");
+  const posts = calls.filter(call => call.options?.method === "POST");
+  assert.equal(posts.length, 1);
+  assert.equal(posts[0].url, gateway + "/api/causal/ask");
+  assert.equal(posts[0].options.credentials, "omit");
+  assert.equal(calls.at(-1).url, gateway + "/api/causal/status");
   assert.equal(field("papers").hidden, false);
   assert.match(field("message").textContent, /稍后/);
   assert.ok(field("hits").children.length);
   assert.equal(field("submit").disabled, false);
+});
+
+test("online visitors see the shared remaining quota and examples are free", async () => {
+  const {field, calls, submit} = await visit(gateway, "cxy0714.github.io", false);
+  assert.equal(field("limit").textContent, "200");
+  assert.equal(field("availability").textContent, "");
+  assert.match(field("remaining").textContent, /123/);
+  await submit(catalog.examples[0].question);
+  assert.equal(calls.filter(call => call.url.endsWith("/ask")).length, 0);
+  await submit("交叉拟合的评估集怎么选？");
+  assert.match(field("remaining").textContent, /122/);
 });
 
 test("private site still uses the loopback service", async () => {

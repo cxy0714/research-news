@@ -52,6 +52,16 @@
     let previous = "", documentId = null, api = "", library = null, catalogOnly = false;
     const field = $("question");
     const connect = $("connect");
+    function showQuota(quota) {
+      const notice = $("quota");
+      if (!notice || onDevice) return;
+      notice.hidden = false;
+      $("availability").textContent = catalogOnly ? "实时问答尚未开放。开放后，" : "";
+      if (Number.isInteger(quota?.daily_limit)) $("limit").textContent = String(quota.daily_limit);
+      $("remaining").textContent = api && Number.isInteger(quota?.remaining)
+        ? "今日剩余 " + quota.remaining + " 次。" : "";
+    }
+
     function actions() {
       $("submit").textContent = api ? "检索并回答" : "查找问答和文献";
       $("submit").disabled = !library && !api;
@@ -85,6 +95,7 @@
         library.examples.length + " 组常见问答。" : "";
       $("status").textContent = count + (catalogOnly ? "" : "实时问答暂时离线。") +
         "输入中英文术语或 arXiv 编号查找论文和页码，或选择主题阅读已有回答。";
+      showQuota();
       field.placeholder = "例如，交叉拟合、weak instruments 或 2609.01467";
       connect.querySelector("b").textContent = catalogOnly ? "公开检索" : "重试实时连接";
       connect.title = catalogOnly ? "刷新服务状态" : "重试连接";
@@ -113,9 +124,10 @@
         root.dataset.ready = "yes";
         field.placeholder = "例如，工具变量识别的是谁的因果效应？需要哪些假设？";
         $("status").textContent = info.documents.toLocaleString() + " 份 PDF · " +
-          info.pages.toLocaleString() + " 页 · 交大 " + info.model +
-          (onDevice ? "。问题和命中片段将发送到交大模型。" :
-          "。实时提问经 Cloudflare 转发，问题和命中片段会发送到交大模型。请勿输入隐私信息。");
+          info.pages.toLocaleString() + " 页。" +
+          (onDevice ? "问题和命中的原文片段将发送到交大模型。" :
+          "实时提问经 Cloudflare 转发，问题和命中的原文片段将发送到交大模型。请勿输入隐私信息。");
+        showQuota(info.quota);
         connect.querySelector("b").textContent = onDevice ? "本机已连接" : "实时问答在线";
       } catch {
         offline();
@@ -149,7 +161,7 @@
 
     function example(item) {
       reset();
-      $("message").textContent = "常见问答 · 根据交大模型生成的回答与 PDF 原文整理";
+      $("message").textContent = "常见问答 · 已按 PDF 原文核对";
       display(item.result, item.question, true);
     }
 
@@ -278,8 +290,10 @@
         if (!response.ok) {
           message.textContent = typeof data.detail === "string" ? data.detail : "请检查问题长度后重试。";
           if (library && !documentId && response.status >= 429) search(message.textContent);
+          if (!onDevice && [429, 503].includes(response.status)) await check();
           return;
         }
+        showQuota(data.quota);
         message.textContent = "";
         display(data, question);
       } catch {

@@ -23,6 +23,7 @@ from . import CACHE, DATABASE
 from .index import connect, stats
 
 PUBLIC_PORT = 8766
+MAX_DAILY_QUESTIONS = 200
 WEB_ORIGIN = "https://cxy0714.github.io"
 
 
@@ -104,16 +105,27 @@ class Quota:
     """Single-process concurrency, persistent global budget, short-lived IP buckets."""
     def __init__(self, path, daily):
         self.path = path
-        self.daily = daily
+        self.daily = max(0, min(MAX_DAILY_QUESTIONS, daily))
         self.salt = secrets.token_bytes(32)
         self.busy = threading.Lock()
         path.parent.mkdir(parents=True, exist_ok=True)
         with closing(sqlite3.connect(path)) as db, db:
             db.execute("CREATE TABLE IF NOT EXISTS calls(t INTEGER, bucket BLOB)")
 
+    @staticmethod
+    def _start_of_day(now):
+        # Midnight in Beijing, independent of the operating system's timezone.
+        return (now + 28800) // 86400 * 86400 - 28800
+
+    def status(self):
+        start_day = self._start_of_day(int(time.time()))
+        with closing(sqlite3.connect(self.path)) as db:
+            used = db.execute("SELECT count(*) FROM calls WHERE t>=?", (start_day,)).fetchone()[0]
+        return {"daily_limit": self.daily, "remaining": max(0, self.daily - used)}
+
     def reserve(self, address):
         now = int(time.time())
-        start_day = (now + 28800) // 86400 * 86400 - 28800
+        start_day = self._start_of_day(now)
         # A single /64 counts as one source for IPv6. No raw IPs or questions in the DB.
         try:
             ip = ipaddress.ip_address(address)
@@ -126,7 +138,7 @@ class Quota:
             db.execute("DELETE FROM calls WHERE t<?", (min(start_day, now - 600),))
             count = db.execute("SELECT count(*) FROM calls WHERE t>=?", (start_day,)).fetchone()[0]
             if count >= self.daily:
-                raise HTTPException(429, "今日实时问答额度已用完，请明天再试。")
+                raise HTTPException(429, "全站今日实时提问额度已用完，北京时间零点重置。仍可检索文献和阅读常见问答。")
             count = db.execute("SELECT count(*) FROM calls WHERE t>? AND bucket=?",
                                (now - 600, bucket)).fetchone()[0]
             if count >= 3:
@@ -136,7 +148,8 @@ class Quota:
             db.execute("INSERT INTO calls VALUES (?,?)", (now, bucket))
 
 
-def create_public_app(agent, *, db=DATABASE, quota_path=CACHE / "public-quota.db", daily=100):
+def create_public_app(agent, *, db=DATABASE, quota_path=CACHE / "public-quota.db",
+                      daily=MAX_DAILY_QUESTIONS):
     app = FastAPI(docs_url=None, redoc_url=None, openapi_url=None, redirect_slashes=False)
     quota = Quota(quota_path, daily)
     with closing(connect(db)) as con:
@@ -171,7 +184,7 @@ def create_public_app(agent, *, db=DATABASE, quota_path=CACHE / "public-quota.db
 
     @app.get("/api/causal/status")
     def health():
-        return status
+        return {**status, "quota": quota.status()}
 
     @app.post("/api/causal/ask")
     def ask(body: PublicQuestion, request: Request):
@@ -181,7 +194,8 @@ def create_public_app(agent, *, db=DATABASE, quota_path=CACHE / "public-quota.db
             # Only cloudflared talks to this loopback port. Never use X-Forwarded-For.
             quota.reserve(request.headers.get("cf-connecting-ip", ""))
             try:
-                return public_result(agent.ask(body.question, body.previous, body.document), versions)
+                result = public_result(agent.ask(body.question, body.previous, body.document), versions)
+                return {**result, "quota": quota.status()}
             except Exception as exc:
                 print(f"Public question failed ({type(exc).__name__})", flush=True)
                 raise HTTPException(503, "实时问答暂时不可用，请稍后重试。") from None
@@ -194,7 +208,7 @@ def create_public_app(agent, *, db=DATABASE, quota_path=CACHE / "public-quota.db
 def serve_public(agent):
     import uvicorn
 
-    daily = min(100, int(os.getenv("RAG_PUBLIC_DAILY", "100")))
+    daily = int(os.getenv("RAG_PUBLIC_DAILY", str(MAX_DAILY_QUESTIONS)))
     uvicorn.run(create_public_app(agent, daily=daily), host="127.0.0.1",
                 port=PUBLIC_PORT, proxy_headers=False, access_log=False,
                 limit_concurrency=24, timeout_keep_alive=5)
