@@ -3,6 +3,13 @@
   "use strict";
   const local = "http://127.0.0.1:8765";
   const api = local + "/api/causal";
+  const onDevice = ["localhost", "127.0.0.1"].includes(location.hostname);
+  const options = { mode: "cors", credentials: "omit", referrerPolicy: "no-referrer" };
+  // Some browsers implement targetAddressSpace but only support older enum values.
+  try {
+    const test = new Request(api + "/status", { targetAddressSpace: "loopback" });
+    if (test.targetAddressSpace === "loopback") options.targetAddressSpace = "loopback";
+  } catch { /* Ordinary CORS is still available on older browsers. */ }
 
   function mount() {
     const root = document.getElementById("causal-qa");
@@ -18,12 +25,23 @@
     const field = $("question");
     const connect = $("connect");
     const initial = $("status").textContent;
+    if (!onDevice) {
+      const hint = el("p", "首次连接可能需要浏览器允许访问本机。也可以");
+      const direct = el("a", "直接打开本机问答页 ↗");
+      direct.href = local + "/causal-qa/";
+      direct.target = "_blank";
+      direct.rel = "noopener noreferrer";
+      hint.append(direct);
+      $("status").after(hint);
+    }
 
     async function check() {
       connect.disabled = true;
       connect.querySelector("b").textContent = "连接中…";
       try {
-        const response = await fetch(api + "/status", { signal: AbortSignal.timeout(5000) });
+        const response = await fetch(api + "/status", {
+          ...options, signal: AbortSignal.timeout(onDevice ? 5000 : 30000)
+        });
         if (!response.ok) throw new Error();
         const info = await response.json();
         root.dataset.ready = "yes";
@@ -138,6 +156,7 @@
         if (root.dataset.ready !== "yes" && !await check()) return;
         message.textContent = "正在检索 PDF，调用交大模型并核对引文…";
         const response = await fetch(api + "/ask", {
+          ...options,
           method: "POST", headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ question, previous, document: documentId }),
           signal: AbortSignal.timeout(210000)
@@ -157,7 +176,7 @@
         if ($("result").hidden) $("examples").hidden = false;
       }
     });
-    if (["localhost", "127.0.0.1"].includes(location.hostname)) check();
+    if (onDevice) check();
   }
 
   if (window.document$) window.document$.subscribe(mount);
