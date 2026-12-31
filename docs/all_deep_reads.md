@@ -12567,6 +12567,12 @@
 
 ### Daily
 
+- [Quantum algorithms for planted travelling salesman instances,\\ in the plane and in logarithmic dimension](deep_reads/2026-12-31-hexagon_2612.12685.md)  
+  6/10 [daily]
+- [Optimal-Size Linear Circuits for the Walsh-Hadamard Transform and all Finite Abelian Fourier Transforms](deep_reads/2026-12-31-hexagon_2612.12732.md)  
+  4/10 [daily]
+- [The optimal homogeneous Wielandt injectivity exponent $D^2-D+1$ and its extremizers](deep_reads/2026-12-31-hexagon_2612.12736.md)  
+  1/10 [daily]
 - [Computing the treewidth of planar graphs in time $2^{O(\sqrt n\log\log n)}$](deep_reads/2026-12-08-hexagon_2612.00702.md)  
   7/10 [daily]
 - [Sharp spectral-spread bounds for changes in Ritz values](deep_reads/2026-12-08-hexagon_2612.00737.md)  
@@ -18323,12 +18329,40 @@
 
 - [Exact Multidimensional Single-Step Contraction of Large-Step Gradient Descent under the Polyak–Łojasiewicz Condition: Moreau–Involute Reduction, Exact Phase Boundaries, Convex Subclass, Optimal Stepsizes, and Universal Speed Limits](deep_reads/2026-12-31-hexagon_2612.12639.md)  
   7/10 [daily]
+- [The critical order of coincidence moments for separation cutoff](deep_reads/2026-12-31-hexagon_2612.12652.md)  
+  6/10 [daily]
+- [Composing information over a DAG: an exact local decomposition of model disagreement](deep_reads/2026-12-31-hexagon_2612.12696.md)  
+  6/10 [daily]
+- [Fault-Tolerant Scalable Oversight: Exact Minimax Thresholds, Sycophancy Phase Transitions, and Complexity Boundaries in Prover-Verifier and Debate Games](deep_reads/2026-12-31-hexagon_2612.11802.md)  
+  6/10 [daily]
+- [Strict entropy concavity for Bernoulli sums with Fibonacci weights and longer recurrences](deep_reads/2026-12-31-hexagon_2612.12804.md)  
+  6/10 [daily]
+- [Sharp Noiseless Out-of-Band Extrapolation of a Positive Thermal Relaxation Spectrum](deep_reads/2026-12-31-hexagon_2612.12831.md)  
+  6/10 [daily]
+- [The last summit of a Dyck path](deep_reads/2026-12-31-hexagon_2612.12851.md)  
+  6/10 [daily]
+- [Catching the end of a record run](deep_reads/2026-12-31-hexagon_2612.12848.md)  
+  6/10 [daily]
 - [Marking the last new block](deep_reads/2026-12-31-hexagon_2612.12852.md)  
   6/10 [daily]
 - [Rates in Peng's central limit theorem under variance uncertainty](deep_reads/2026-12-31-hexagon_2612.12933.md)  
   6/10 [daily]
 - [The Ingleton Region under Independent Repetition](deep_reads/2026-12-31-hexagon_2612.12955.md)  
   6/10 [daily]
+- [Dimension Rigidity of Polyak Heavy-Ball Cycling: Sharp 3D/4D and 5D/6D Separations](deep_reads/2026-12-31-hexagon_2612.12637.md)  
+  5/10 [daily]
+- [The sharp asymptotic constant for randomized ordinal voting with unit-sum utilities](deep_reads/2026-12-31-hexagon_2612.12743.md)  
+  4/10 [daily]
+- [On the Maximum Values of the Argument of the Riemann Zeta-Function on a short interval](deep_reads/2026-12-31-hexagon_2612.12648.md)  
+  3/10 [daily]
+- [Erd\H{o}s's Equation $x^x y^y=z^z$, A reduction to a spectral height inequality](deep_reads/2026-12-31-hexagon_2612.12688.md)  
+  1/10 [daily]
+- [Disproof of Two Direct Summand Conjectures in Module Theory](deep_reads/2026-12-31-hexagon_2612.12864.md)  
+  1/10 [daily]
+- [Triality, adjoint lifting, and Ramanujan bounds for $\mathrm{GL}_3$](deep_reads/2026-12-31-hexagon_2612.12932.md)  
+  0/10 [daily]
+- [The Harary–Kainen–Schwenk conjecture on the crossing number of toroidal grids](deep_reads/2026-12-31-hexagon_2612.12231.md)  
+  0/10 [daily]
 - [Extended states and localized tails in the three-dimensional Gaussian Anderson model](deep_reads/2026-12-08-hexagon_2612.00538.md)  
   7/10 [daily]
 - [The 511 critical points of the $3\times3\times3$ no-three-way interaction model](deep_reads/2026-12-08-hexagon_2612.00590.md)  

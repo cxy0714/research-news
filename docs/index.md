@@ -17,7 +17,7 @@
 
 [→ 查看完整报告](daily/2026-12-31.md)
 
-### 精读论文（13 篇）
+### 精读论文（30 篇）
 
 - [Predicting the size of a study from a small pilot study](deep_reads/2026-12-31-hexagon_2612.12669.md)  
   `数理统计 / 假设检验` · 相关性 8/10
@@ -35,6 +35,22 @@
   `数理统计 / 假设检验` · 相关性 7/10
 - [Critical multipliers for the central limit theorem under logarithmic $\rho$-mixing](deep_reads/2026-12-31-hexagon_2612.12961.md)  
   `数理统计 / 假设检验` · 相关性 7/10
+- [The critical order of coincidence moments for separation cutoff](deep_reads/2026-12-31-hexagon_2612.12652.md)  
+  `其他` · 相关性 6/10
+- [Quantum algorithms for planted travelling salesman instances,\\ in the plane and in logarithmic dimension](deep_reads/2026-12-31-hexagon_2612.12685.md)  
+  `统计计算 / 算法` · 相关性 6/10
+- [Composing information over a DAG: an exact local decomposition of model disagreement](deep_reads/2026-12-31-hexagon_2612.12696.md)  
+  `其他` · 相关性 6/10
+- [Fault-Tolerant Scalable Oversight: Exact Minimax Thresholds, Sycophancy Phase Transitions, and Complexity Boundaries in Prover-Verifier and Debate Games](deep_reads/2026-12-31-hexagon_2612.11802.md)  
+  `其他` · 相关性 6/10
+- [Strict entropy concavity for Bernoulli sums with Fibonacci weights and longer recurrences](deep_reads/2026-12-31-hexagon_2612.12804.md)  
+  `其他` · 相关性 6/10
+- [Sharp Noiseless Out-of-Band Extrapolation of a Positive Thermal Relaxation Spectrum](deep_reads/2026-12-31-hexagon_2612.12831.md)  
+  `其他` · 相关性 6/10
+- [The last summit of a Dyck path](deep_reads/2026-12-31-hexagon_2612.12851.md)  
+  `其他` · 相关性 6/10
+- [Catching the end of a record run](deep_reads/2026-12-31-hexagon_2612.12848.md)  
+  `其他` · 相关性 6/10
 - [Marking the last new block](deep_reads/2026-12-31-hexagon_2612.12852.md)  
   `其他` · 相关性 6/10
 - [Brown measure and spectral convergence for polynomials in independent random permutations](deep_reads/2026-12-31-hexagon_2612.12872.md)  
@@ -45,6 +61,24 @@
   `其他` · 相关性 6/10
 - [The Ingleton Region under Independent Repetition](deep_reads/2026-12-31-hexagon_2612.12955.md)  
   `其他` · 相关性 6/10
+- [Dimension Rigidity of Polyak Heavy-Ball Cycling: Sharp 3D/4D and 5D/6D Separations](deep_reads/2026-12-31-hexagon_2612.12637.md)  
+  `其他` · 相关性 5/10
+- [Optimal-Size Linear Circuits for the Walsh-Hadamard Transform and all Finite Abelian Fourier Transforms](deep_reads/2026-12-31-hexagon_2612.12732.md)  
+  `统计计算 / 算法` · 相关性 4/10
+- [The sharp asymptotic constant for randomized ordinal voting with unit-sum utilities](deep_reads/2026-12-31-hexagon_2612.12743.md)  
+  `其他` · 相关性 4/10
+- [On the Maximum Values of the Argument of the Riemann Zeta-Function on a short interval](deep_reads/2026-12-31-hexagon_2612.12648.md)  
+  `其他` · 相关性 3/10
+- [Erd\H{o}s's Equation $x^x y^y=z^z$, A reduction to a spectral height inequality](deep_reads/2026-12-31-hexagon_2612.12688.md)  
+  `其他` · 相关性 1/10
+- [Disproof of Two Direct Summand Conjectures in Module Theory](deep_reads/2026-12-31-hexagon_2612.12864.md)  
+  `其他` · 相关性 1/10
+- [The optimal homogeneous Wielandt injectivity exponent $D^2-D+1$ and its extremizers](deep_reads/2026-12-31-hexagon_2612.12736.md)  
+  `统计计算 / 算法` · 相关性 1/10
+- [Triality, adjoint lifting, and Ramanujan bounds for $\mathrm{GL}_3$](deep_reads/2026-12-31-hexagon_2612.12932.md)  
+  `其他` · 相关性 0/10
+- [The Harary–Kainen–Schwenk conjecture on the crossing number of toroidal grids](deep_reads/2026-12-31-hexagon_2612.12231.md)  
+  `其他` · 相关性 0/10
 
 ## 收藏
 
